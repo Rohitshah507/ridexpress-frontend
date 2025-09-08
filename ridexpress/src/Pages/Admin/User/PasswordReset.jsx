@@ -58,3 +58,49 @@ export function ForgotPassword() {
     </>
   );
 }
+export function ResetPassword() {
+  const [form, setForm] = useState({ token: "", newPassword: "" });
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault(); setError(""); setLoading(true);
+    try { await authAPI.resetPassword(form); setDone(true); }
+    catch (err) { setError(err.message || "Reset failed."); }
+    finally { setLoading(false); }
+  };
+
+  return (
+    <div className="auth-page" style={{minHeight:"100vh",background:"#0a0a0f",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'Syne',sans-serif",padding:"24px"}}>
+      <div style={{width:"100%",maxWidth:"420px",background:"#0d0d1a",border:"1px solid rgba(255,200,50,0.12)",borderRadius:"20px",padding:"40px 36px"}}>
+        <div style={{fontSize:"1.3rem",fontWeight:800,color:"#FFC832",marginBottom:"8px"}}>Ride<span style={{color:"#fff"}}>Xpress</span></div>
+        <h1 style={{fontSize:"1.5rem",fontWeight:800,color:"#fff",marginBottom:"4px"}}>Reset Password</h1>
+        <p style={{color:"rgba(255,255,255,0.4)",fontSize:"0.875rem",marginBottom:"28px"}}>Enter your reset token and new password</p>
+        {error && <div style={{background:"rgba(255,60,60,0.1)",border:"1px solid rgba(255,60,60,0.25)",color:"#ff6b6b",padding:"12px 14px",borderRadius:"10px",fontSize:"0.875rem",marginBottom:"16px"}}>{error}</div>}
+        {done ? (
+          <div style={{background:"rgba(50,200,100,0.1)",border:"1px solid rgba(50,200,100,0.25)",color:"#5ce89b",padding:"16px 14px",borderRadius:"10px",fontSize:"0.875rem",marginBottom:"16px"}}>
+            Password reset! <Link to="/login" style={{color:"#FFC832"}}>Login now</Link>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            {[["token","Reset Token","Paste your reset token"],["newPassword","New Password","Min. 8 characters"]].map(([name, label, ph]) => (
+              <div key={name} style={{marginBottom:"16px"}}>
+                <label style={{display:"block",color:"rgba(255,255,255,0.6)",fontSize:"0.75rem",fontWeight:600,marginBottom:"8px",letterSpacing:"0.05em",textTransform:"uppercase"}}>{label}</label>
+                <input type={name === "newPassword" ? "password" : "text"} placeholder={ph} value={form[name]}
+                  onChange={e => setForm(f => ({...f,[name]:e.target.value}))} required
+                  style={{width:"100%",boxSizing:"border-box",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:"10px",padding:"12px 14px",color:"#fff",fontSize:"0.9rem",fontFamily:"'Syne',sans-serif",outline:"none"}} />
+              </div>
+            ))}
+            <button disabled={loading} style={{width:"100%",padding:"13px",background:"#FFC832",color:"#0a0a0f",border:"none",borderRadius:"12px",fontSize:"1rem",fontWeight:700,cursor:"pointer",fontFamily:"'Syne',sans-serif",marginTop:"8px"}}>
+              {loading ? "Resetting..." : "Reset Password"}
+            </button>
+          </form>
+        )}
+        <div style={{textAlign:"center",marginTop:"20px",color:"rgba(255,255,255,0.4)",fontSize:"0.875rem"}}>
+          <Link to="/login" style={{color:"#FFC832",textDecoration:"none",fontWeight:600}}>Back to Login</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
