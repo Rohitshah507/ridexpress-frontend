@@ -44,7 +44,7 @@ export function ForgotPassword() {
           <p className="auth-sub">Enter your email and we'll send you a reset link</p>
           {error && <div className="auth-error">{error}</div>}
           {sent ? (
-            <div className="auth-success">Reset link sent! Check your inbox and follow the instructions.</div>
+            <div className="auth-success">✅ Reset link sent! Check your inbox and follow the instructions.</div>
           ) : (
             <form onSubmit={handleSubmit}>
               <label className="form-label">Email</label>
@@ -52,12 +52,13 @@ export function ForgotPassword() {
               <button className="auth-submit" disabled={loading}>{loading ? "Sending..." : "Send Reset Link"}</button>
             </form>
           )}
-          <div className="auth-links"><Link to="/login">Back to Login</Link></div>
+          <div className="auth-links"><Link to="/login">← Back to Login</Link></div>
         </div>
       </div>
     </>
   );
 }
+
 export function ResetPassword() {
   const [form, setForm] = useState({ token: "", newPassword: "" });
   const [done, setDone] = useState(false);
@@ -80,7 +81,7 @@ export function ResetPassword() {
         {error && <div style={{background:"rgba(255,60,60,0.1)",border:"1px solid rgba(255,60,60,0.25)",color:"#ff6b6b",padding:"12px 14px",borderRadius:"10px",fontSize:"0.875rem",marginBottom:"16px"}}>{error}</div>}
         {done ? (
           <div style={{background:"rgba(50,200,100,0.1)",border:"1px solid rgba(50,200,100,0.25)",color:"#5ce89b",padding:"16px 14px",borderRadius:"10px",fontSize:"0.875rem",marginBottom:"16px"}}>
-            Password reset! <Link to="/login" style={{color:"#FFC832"}}>Login now</Link>
+            ✅ Password reset! <Link to="/login" style={{color:"#FFC832"}}>Login now</Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
@@ -98,7 +99,7 @@ export function ResetPassword() {
           </form>
         )}
         <div style={{textAlign:"center",marginTop:"20px",color:"rgba(255,255,255,0.4)",fontSize:"0.875rem"}}>
-          <Link to="/login" style={{color:"#FFC832",textDecoration:"none",fontWeight:600}}>Back to Login</Link>
+          <Link to="/login" style={{color:"#FFC832",textDecoration:"none",fontWeight:600}}>← Back to Login</Link>
         </div>
       </div>
     </div>
